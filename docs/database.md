@@ -47,6 +47,7 @@ As barbearias (tenants). Não tem `tenant_id`: o próprio `id` é o `tenant_id` 
 
 | Coluna | Tipo | Regras |
 |---|---|---|
+| `id` | INT AUTO_INCREMENT | Chave primária. É o valor referenciado pela coluna `tenant_id` de todas as outras tabelas |
 | `name` | VARCHAR(100) | Obrigatório |
 | `slug` | VARCHAR(50) | Obrigatório, `UNIQUE` ([ADR 0002](adr/0002-identificacao-tenant-por-slug.md)) |
 | `timezone` | VARCHAR(64) | Obrigatório, nome IANA (ex.: `America/Sao_Paulo`) |
