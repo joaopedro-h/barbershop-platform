@@ -5,9 +5,9 @@ import { errorHandler } from './shared/middlewares/error-handler.js';
 
 const app = express();
 
-app.use(express.json());
-app.use('/api/v1', routes);
-app.use(notFound);
-app.use(errorHandler);
+app.use(express.json()); // Lê o corpo (body) da requisição em JSON.
+app.use('/api/v1', routes); // Todas as rotas da aplicação começam com /api/v1.
+app.use(notFound); // Se nenhuma rota respondeu, cai aqui na função "notFound" (404).
+app.use(errorHandler); // Trata todos os erros, tem que ser o último middleware registrado no app.js.
 
 export default app;

@@ -1,5 +1,4 @@
 import { Router } from 'express';
-import { AppError } from '../shared/errors/app-error.js';
 
 const router = Router();
 
