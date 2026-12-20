@@ -2,9 +2,11 @@ import express from 'express';
 import routes from './routes/index.js';
 import { notFound } from './shared/middlewares/not-found.js';
 import { errorHandler } from './shared/middlewares/error-handler.js';
+import helmet from 'helmet';
 
 const app = express();
 
+app.use(helmet()); // Adiciona os cabeçalhos de segurança em todas as respostas da aplicação.
 app.use(express.json()); // Lê o corpo (body) da requisição em JSON.
 app.use('/api/v1', routes); // Todas as rotas da aplicação começam com /api/v1.
 app.use(notFound); // Se nenhuma rota respondeu, cai aqui na função "notFound" (404).
