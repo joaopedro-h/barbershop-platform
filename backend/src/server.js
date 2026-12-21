@@ -1,6 +1,7 @@
 import app from './app.js';
 import { env } from './config/env.js';
+import { logger } from './config/logger.js';
 
 app.listen(env.port, () => {
-  console.log(`Servidor rodando em http://localhost:${env.port}`);
+    logger.info(`Servidor rodando em http://localhost:${env.port}`);
 });

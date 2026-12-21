@@ -22,7 +22,7 @@ export function errorHandler(err, req, res, next) { // Os quatro parâmetros sã
     }
 
     // Erro inesperado: o detalhe fica só no terminal, não é exibido ao usuário.
-    console.error(err);
+    req.log.error(err);
 
     return res.status(500).json({
         error: { code: 'INTERNAL_ERROR', message: 'Erro interno do servidor.' },
