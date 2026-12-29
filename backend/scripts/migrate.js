@@ -23,6 +23,8 @@ const connection = await mysql.createConnection({
     multipleStatements: true,
 });
 
+await connection.query("SET time_zone = '+00:00'"); // O script também trabalha em UTC.
+
 try {
     // Tabela de controle: guarda o nome de cada migração já executada.
     await connection.query(`

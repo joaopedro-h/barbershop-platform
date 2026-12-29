@@ -10,3 +10,8 @@ export const pool = mysql.createPool({
     timezone: 'Z',
     allowPublicKeyRetrieval: env.db.allowPublicKeyRetrieval,
 });
+
+// Cada nova conexão do pool passa a usar UTC, inclusive para NOW() e CURRENT_TIMESTAMP.
+pool.on('connection', (connection) => {
+    connection.query("SET time_zone = '+00:00'");
+});
