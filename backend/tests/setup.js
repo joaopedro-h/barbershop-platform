@@ -1,0 +1,1 @@
+process.loadEnvFile('.env.test'); // Carrega as variáveis do ambiente de testes.

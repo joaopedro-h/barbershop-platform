@@ -7,5 +7,7 @@ import { env } from './env.js';
 */
 
 export const logger = pino({
+    level: env.nodeEnv === 'test' ? 'silent' : 'info', // Nos testes, não registra logs.
     transport: env.nodeEnv === 'development' ? { target: 'pino-pretty' } : undefined, // Em desenvolvimento, deixa o log legível no terminal. Nos outros ambientes, sai em JSON.
 });
+
