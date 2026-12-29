@@ -1,4 +1,4 @@
-// Função "required" lê uma variável obrigatória do .env e interrompe a aplicação se ela estiver faltando
+// Função "required" lê uma variável obrigatória do .env e interrompe a aplicação se ela estiver faltando.
 function required(name) {
     const value = process.env[name];
 
